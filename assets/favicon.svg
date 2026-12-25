@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NA Data Galaxy Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141A3D"/>
+      <stop offset="100%" stop-color="#0B0F2A"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#7C5CFF"/>
+      <stop offset="100%" stop-color="#FF6B8B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" stroke="url(#glow)" stroke-width="2.5"/>
+  <rect x="14" y="34" width="6" height="16" rx="2" fill="#34E5A4"/>
+  <rect x="23" y="24" width="6" height="26" rx="2" fill="#22D3EE"/>
+  <rect x="35" y="16" width="6" height="34" rx="2" fill="#7C5CFF"/>
+  <rect x="44" y="28" width="6" height="22" rx="2" fill="#FFC857"/>
+  <circle cx="17" cy="24" r="2.5" fill="#FF6B8B"/>
+  <circle cx="47" cy="18" r="2.5" fill="#34E5A4"/>
+  <path d="M17 24 L26 18 L38 12 L47 18" fill="none" stroke="#F5F7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+</svg>

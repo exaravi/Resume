@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naeem Ahmed | Data Analyst &amp; Business Analyst Portfolio</title>
+  <meta name="description" content="Explore Naeem Ahmed's interactive 3D Data Galaxy portfolio — 4+ years of Business &amp; Data Analytics experience, Power BI, SQL, Excel, Python, Tableau, and Machine Learning projects." />
+  <meta name="author" content="Naeem Ahmed" />
+  <meta name="theme-color" content="#0B0F2A" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Naeem Ahmed — 3D Data Analyst Portfolio" />
+  <meta property="og:description" content="Business Analyst &amp; Data Analyst with 4+ years of experience supporting US tech clients. Explore core resume projects, 28 portfolio scenarios, skills, and contact details." />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Short Loader (< 1.5s): Bars assembling into initials NA -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="na-logo-build" aria-label="NA">
+        <!-- N -->
+        <div class="na-letter">
+          <span class="na-bar bar-1"></span>
+          <span class="na-bar bar-2"></span>
+          <span class="na-bar bar-3"></span>
+        </div>
+        <!-- A -->
+        <div class="na-letter na-letter-a">
+          <span class="na-bar bar-4"></span>
+          <span class="na-bar bar-5"></span>
+          <span class="na-bar bar-6"></span>
+        </div>
+      </div>
+      <p class="loader-caption">Initializing Data Galaxy&hellip;</p>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Custom Cursor Glow (desktop only) -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Confetti Overlay Canvas (Copy Email celebration) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Background Nebula -->
+  <div class="galaxy-backdrop" aria-hidden="true">
+    <span class="nebula nebula-1"></span>
+    <span class="nebula nebula-2"></span>
+    <span class="nebula nebula-3"></span>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="#hero" class="brand" aria-label="Naeem Ahmed home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <rect width="64" height="64" rx="14" fill="#141A3D" stroke="#7C5CFF" stroke-width="3"/>
+            <rect x="14" y="34" width="6" height="16" rx="2" fill="#34E5A4"/>
+            <rect x="23" y="24" width="6" height="26" rx="2" fill="#22D3EE"/>
+            <rect x="35" y="16" width="6" height="34" rx="2" fill="#7C5CFF"/>
+            <rect x="44" y="28" width="6" height="22" rx="2" fill="#FFC857"/>
+          </svg>
+        </span>
+        <span class="brand-text">Naeem Ahmed</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#process" class="nav-link" data-section="process">Process</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="pause-animations-btn"
+          class="icon-pill-btn"
+          aria-pressed="false"
+          title="Pause or resume animations"
+        >
+          <span class="btn-dot" aria-hidden="true"></span>
+          <span class="pause-label">Pause animations</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="icon-btn"
+          aria-label="Switch to light theme"
+          title="Toggle dark or light theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero section" aria-labelledby="hero-name">
+      <div class="hero-canvas-wrap" aria-hidden="true">
+        <canvas id="hero-canvas"></canvas>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow glass-chip">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-availability">Noida, India &middot; Open to Data &amp; Business Analyst roles</span>
+          </div>
+
+          <h1 id="hero-name" class="hero-title">
+            <span class="hero-greeting">Hi, I&rsquo;m</span>
+            <span class="gradient-text">Naeem Ahmed</span>
+          </h1>
+
+          <div class="hero-role-row" aria-live="polite">
+            <span class="role-prefix">Turning pipeline data into clarity as a</span>
+            <span class="typing-wrap">
+              <span id="typing-role" class="typing-role">Data Analyst</span><span class="typing-cursor" aria-hidden="true">|</span>
+            </span>
+          </div>
+
+          <p class="hero-summary" id="hero-summary">
+            Business Analyst with 4+ years of experience supporting US-based technology and digital clients. I work closely with hiring managers and cross-functional teams to gather requirements, define role specifications, and turn pipeline data into clear reports and dashboards. Strong hands-on skills in Power BI, SQL, Excel, and DAX.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <span>View projects</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a
+              id="hero-resume-btn"
+              href="assets/Naeem_Ahmed_Resume.pdf"
+              download="Naeem_Ahmed_Resume.pdf"
+              class="btn btn-secondary magnetic resume-link"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download resume</span>
+            </a>
+
+            <a href="#contact" class="btn btn-ghost magnetic">
+              <span>Contact me</span>
+            </a>
+          </div>
+
+          <div class="hero-quick-meta">
+            <a href="mailto:naeem110597@gmail.com" class="quick-meta-link">
+              <span class="meta-dot cyan" aria-hidden="true"></span>
+              naeem110597@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/naeem-ahmed-163538a2/" target="_blank" rel="noopener noreferrer" class="quick-meta-link">
+              <span class="meta-dot violet" aria-hidden="true"></span>
+              LinkedIn Profile
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="quick-meta-link github-link" hidden>
+              <span class="meta-dot mint" aria-hidden="true"></span>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side: 3D Hero Portrait Showcase with Subtle Orbital Graphics -->
+        <div class="hero-visual parallax-layer" data-parallax="0.05">
+          <div class="portrait-float-wrap">
+            <div class="portrait-stage" id="hero-portrait-stage">
+            <!-- Soft ambient glow behind portrait -->
+            <div class="portrait-aura" aria-hidden="true"></div>
+
+            <!-- Tilted 3D Orbital Rings -->
+            <div class="orbit-ring orbit-ring-1" aria-hidden="true">
+              <span class="orbit-node node-cyan"></span>
+              <span class="orbit-node node-amber"></span>
+            </div>
+            <div class="orbit-ring orbit-ring-2" aria-hidden="true">
+              <span class="orbit-node node-violet"></span>
+              <span class="orbit-node node-mint"></span>
+            </div>
+
+            <!-- Glowing Portrait Frame -->
+            <div class="portrait-frame">
+              <div class="portrait-border-spin" aria-hidden="true"></div>
+              <div class="portrait-inner">
+                <img
+                  id="hero-portrait-img"
+                  src="assets/naeem-photo.jpeg"
+                  alt="Portrait of Naeem Ahmed, Data Analyst and Business Analyst"
+                  width="420"
+                  height="520"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Floating 3D Data Graphic Badges -->
+            <div class="float-chip float-chip-top-left glass-card" aria-hidden="true">
+              <span class="float-dot" style="background:var(--mint)"></span>
+              <div>
+                <strong>4+ yrs</strong>
+                <span>Analytics Exp.</span>
+              </div>
+            </div>
+
+            <div class="float-chip float-chip-top-right glass-card" aria-hidden="true">
+              <div class="mini-bars">
+                <span style="height:45%;background:var(--mint)"></span>
+                <span style="height:75%;background:var(--cyan)"></span>
+                <span style="height:58%;background:var(--violet)"></span>
+                <span style="height:95%;background:var(--amber)"></span>
+              </div>
+              <div>
+                <strong>Power BI</strong>
+                <span>SQL &middot; DAX</span>
+              </div>
+            </div>
+
+            <div class="float-chip float-chip-bottom-left glass-card" aria-hidden="true">
+              <span class="float-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+                  <path d="m2 17 10 5 10-5"></path>
+                  <path d="m2 12 10 5 10-5"></path>
+                </svg>
+              </span>
+              <div>
+                <strong>28 Projects</strong>
+                <span>7 Categories</span>
+              </div>
+            </div>
+
+            <div class="float-chip float-chip-bottom-right glass-card" aria-hidden="true">
+              <span class="float-dot" style="background:var(--coral)"></span>
+              <div>
+                <strong>Adobe &middot; Airbnb</strong>
+                <span>&amp; Netflix Clients</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </a>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 &middot; Profile</span>
+          <h2 id="about-heading" class="section-title">About <span class="gradient-text">Naeem Ahmed</span></h2>
+          <p class="section-subtitle">
+            Bridging stakeholder requirements, recruiting pipeline operations, and clear visual analytics.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-narrative reveal">
+            <p class="about-lead" id="about-summary-text">
+              Business Analyst with 4+ years of experience supporting US-based technology and digital clients. I work closely with hiring managers and cross-functional teams to gather requirements, define role specifications, and turn pipeline data into clear reports and dashboards. Strong hands-on skills in Power BI, SQL, Excel, and DAX.
+            </p>
+            <div class="about-highlights">
+              <div class="highlight-chip">
+                <span class="chip-accent" style="background:#22D3EE"></span>
+                <div>
+                  <strong>Stakeholder Clarity</strong>
+                  <span>Translates ambiguous hiring needs into concrete role and KPI specs.</span>
+                </div>
+              </div>
+              <div class="highlight-chip">
+                <span class="chip-accent" style="background:#FFC857"></span>
+                <div>
+                  <strong>Dashboard Storytelling</strong>
+                  <span>Turns submission, interview, and hire funnels into readable Power BI views.</span>
+                </div>
+              </div>
+              <div class="highlight-chip">
+                <span class="chip-accent" style="background:#34E5A4"></span>
+                <div>
+                  <strong>Structured Documentation</strong>
+                  <span>Maintains consistent process standards across concurrent US engagements.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid reveal" id="stats-grid">
+            <!-- Rendered by main.js from PROFILE.stats -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 &middot; Capabilities</span>
+          <h2 id="skills-heading" class="section-title">Skills &amp; <span class="gradient-text">Data Stack</span></h2>
+          <p class="section-subtitle">
+            Explore the rotating skill constellation or expand any group below. Click a chip to filter matching projects.
+          </p>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Interactive 3D Tag Sphere -->
+          <div class="glass-card sphere-card reveal" aria-label="Interactive 3D skill sphere">
+            <div class="sphere-header">
+              <span class="sphere-title">3D Skill Sphere</span>
+              <span class="sphere-hint">Drag to rotate &middot; Click to filter</span>
+            </div>
+            <div id="skill-sphere" class="skill-sphere" role="region" aria-label="Interactive rotating skill tags"></div>
+          </div>
+
+          <!-- Expandable Skill Groups -->
+          <div id="skill-groups-container" class="skill-groups">
+            <!-- Rendered by main.js from SKILL_GROUPS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE TIMELINE -->
+    <section id="experience" class="section" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 &middot; Career Journey</span>
+          <h2 id="experience-heading" class="section-title">Work <span class="gradient-text">Experience</span></h2>
+          <p class="section-subtitle">
+            4+ years partnering with hiring managers, leadership, and US technology clients. Expand or collapse any role.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper" id="experience-timeline-wrap">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-line-bg"></div>
+            <div class="timeline-line-progress" id="timeline-line-progress"></div>
+          </div>
+          <div id="experience-list" class="experience-list">
+            <!-- Rendered by main.js from EXPERIENCE -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS SECTION -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 &middot; Project Universe</span>
+          <h2 id="projects-heading" class="section-title">Core &amp; <span class="gradient-text">Portfolio Projects</span></h2>
+          <p class="section-subtitle">
+            Resume-listed core projects plus 28 interactive showcase nodes across 7 categories.
+          </p>
+        </div>
+
+        <!-- Core Projects (From Resume — NO illustrative badge) -->
+        <div class="core-projects-block reveal" aria-labelledby="core-projects-heading">
+          <div class="subsection-head">
+            <h3 id="core-projects-heading" class="subsection-title">
+              <span class="core-star" aria-hidden="true">&#10022;</span>
+              Core projects
+            </h3>
+            <span class="core-meta-badge">From Resume</span>
+          </div>
+          <div id="core-projects-grid" class="core-projects-grid">
+            <!-- Rendered by main.js from CORE_PROJECTS -->
+          </div>
+        </div>
+
+        <!-- Honesty Notice Banner (Mandatory) -->
+        <div class="honesty-banner glass-card reveal" role="note" aria-label="Illustrative scenario disclosure">
+          <div class="honesty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="honesty-copy">
+            <strong>Transparency Note — Illustrative Portfolio Scenarios</strong>
+            <p>
+              All 28 portfolio projects below use <em>illustrative scenarios</em>, not real-world achievements or employer metrics.
+              <strong>Python 01 to 04</strong> are <em>application development</em> projects (not data analysis).
+              All <strong>Machine Learning</strong> metrics are stated strictly as <em>target</em> benchmarks, never measured results.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Mini Charts (Chart.js — 1 chart per category, strictly prompt figures) -->
+        <div class="charts-section reveal" aria-labelledby="category-charts-heading">
+          <div class="subsection-head">
+            <h3 id="category-charts-heading" class="subsection-title">Category Scale Overview</h3>
+            <span class="chart-note">Click any chart card to filter that category</span>
+          </div>
+          <div id="category-charts-grid" class="category-charts-grid">
+            <!-- Rendered by main.js using Chart.js -->
+          </div>
+        </div>
+
+        <!-- Filter, Search, Featured & Global Expand/Collapse Toolbar -->
+        <div class="projects-toolbar glass-card reveal" role="region" aria-label="Filter and search projects">
+          <div class="filter-tabs" id="category-tabs" role="tablist" aria-label="Project categories">
+            <!-- Rendered by main.js from CATEGORIES -->
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="project-search" class="sr-only">Search projects by title or skill</label>
+              <input
+                type="search"
+                id="project-search"
+                placeholder="Search title, code, or skill..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="select-field">
+              <label for="skill-filter" class="sr-only">Filter by skill</label>
+              <select id="skill-filter">
+                <option value="">All skills</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="featured-toggle-btn"
+              class="btn btn-chip"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Featured (8)</span>
+            </button>
+
+            <div class="expand-controls">
+              <button type="button" id="expand-all-btn" class="btn btn-small">Expand all</button>
+              <button type="button" id="collapse-all-btn" class="btn btn-small">Collapse all</button>
+            </div>
+          </div>
+
+          <div class="toolbar-status">
+            <span id="project-count" class="project-count" aria-live="polite">Showing 28 of 28 portfolio projects</span>
+            <button type="button" id="clear-filters-btn" class="link-reset" hidden>Reset filters</button>
+          </div>
+        </div>
+
+        <!-- 28 Portfolio Project Cards Grid -->
+        <div id="projects-grid" class="projects-grid" aria-live="polite">
+          <!-- Rendered by main.js from PORTFOLIO_PROJECTS -->
+        </div>
+
+        <div id="empty-projects-state" class="empty-state glass-card" hidden>
+          <p class="empty-title">No matching projects found</p>
+          <p class="empty-sub">Try clearing your search term, skill filter, or category selection.</p>
+          <button type="button" id="empty-reset-btn" class="btn btn-primary">Show all 28 projects</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROJECT PROCESS SECTION -->
+    <section id="process" class="section" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 &middot; Methodology</span>
+          <h2 id="process-heading" class="section-title">Analytical <span class="gradient-text">Process</span></h2>
+          <p class="section-subtitle">
+            Every engagement follows a repeatable seven-step workflow from business problem to measurable outcome.
+          </p>
+        </div>
+
+        <div id="process-grid" class="process-grid">
+          <!-- Rendered by main.js from PROCESS_STEPS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EDUCATION SECTION -->
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">06 &middot; Academic Foundation</span>
+          <h2 id="education-heading" class="section-title">Education</h2>
+        </div>
+
+        <article class="glass-card education-card reveal" id="education-card">
+          <!-- Rendered by main.js from EDUCATION -->
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card glass-card reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <span class="section-kicker">07 &middot; Connect</span>
+          <h2 id="contact-heading" class="section-title">Let&rsquo;s turn your data into <span class="gradient-text">decisions</span></h2>
+          <p class="contact-subtitle">
+            Based in Noida, India and experienced supporting US-based technology teams. Reach out directly via email, phone, or LinkedIn — no contact forms, instant connection.
+          </p>
+
+          <div class="contact-details-row">
+            <a href="mailto:naeem110597@gmail.com" class="contact-pill">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>naeem110597@gmail.com</span>
+            </a>
+
+            <a href="tel:+919719872800" class="contact-pill">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>+91 97198 72800</span>
+            </a>
+
+            <span class="contact-pill">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Noida, India</span>
+            </span>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:naeem110597@gmail.com" class="btn btn-primary magnetic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Send email</span>
+            </a>
+
+            <button type="button" id="copy-email-btn" class="btn btn-secondary magnetic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span>Copy email</span>
+            </button>
+
+            <a
+              href="https://www.linkedin.com/in/naeem-ahmed-163538a2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost magnetic"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost magnetic github-link"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.26 5.69.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="assets/Naeem_Ahmed_Resume.pdf"
+              download="Naeem_Ahmed_Resume.pdf"
+              class="btn btn-ghost magnetic resume-link"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Download resume</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Naeem Ahmed</strong>
+        <span>&copy; <span id="footer-year">2026</span> &middot; Noida, India</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-note">
+        Data Galaxy Portfolio &middot; Portfolio project metrics are illustrative scenarios; ML metrics are target benchmarks.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Accessible Project Details Modal -->
+  <div
+    id="project-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog glass-card" tabindex="-1">
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div id="modal-content" class="modal-content">
+        <!-- Populated by main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Classic CDN Script Tags (Pinned Versions, Graceful Fallbacks) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Local Application Scripts (no modules / works via file://) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/three-scene.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
